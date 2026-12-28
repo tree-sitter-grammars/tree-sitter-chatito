@@ -20,21 +20,43 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-      - name: Clone examples
-        uses: actions/checkout@v5
-        with:
-          path: examples/Chatito
-          repository: rodrigopivi/Chatito
-          sparse-checkout: examples
+      - name: Set up repository
+        uses: actions/checkout@v7
+
       - name: Set up tree-sitter
         uses: tree-sitter/setup-action/cli@v2
+
       - name: Run tests
-        uses: tree-sitter/parser-test-action@v2
+        uses: tree-sitter/parser-test-action@v3
+
+      - name: Set up examples
+        uses: actions/checkout@v7
         with:
-          generate: false
+          repository: rodrigopivi/Chatito
+          ref: 8ad5d9835e1a0c7b95af7693cb58c0320ffc806f
+          path: examples/Chatito
+          sparse-checkout: examples
+
       - name: Parse examples
-        uses: tree-sitter/parse-action@v4
+        uses: tree-sitter/parse-action@v5
         with:
           files: examples/Chatito/examples/
+
+  query:
+    name: Validate queries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up repository
+        uses: actions/checkout@v7
+
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+
+      - name: Build parser
+        run: tree-sitter build
+
+      - name: Set up ts_query_ls
+        run: curl -fL https://github.com/ribru17/ts_query_ls/releases/latest/download/ts_query_ls-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+
+      - name: Check queries
+        run: ./ts_query_ls check -f queries/
