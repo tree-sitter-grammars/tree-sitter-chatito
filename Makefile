@@ -1,6 +1,7 @@
 LANGUAGE_NAME := tree-sitter-chatito
 HOMEPAGE_URL := https://github.com/tree-sitter-grammars/tree-sitter-chatito
-VERSION := 0.4.0
+VERSION := 0.5.0
+DESCRIPTION := Chatito grammar for tree-sitter
 
 # repository
 SRC_DIR := src
