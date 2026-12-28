@@ -9,9 +9,8 @@ from wheel.bdist_wheel import bdist_wheel
 sources = [
     "bindings/python/tree_sitter_chatito/binding.c",
     "src/parser.c",
+    "extensions/chatl/src/parser.c",
 ]
-if path.exists("src/scanner.c"):
-    sources.append("src/scanner.c")
 
 macros: list[tuple[str, str | None]] = [
     ("PY_SSIZE_T_CLEAN", None),
@@ -47,6 +46,7 @@ class EggInfo(egg_info):
         super().find_sources()
         self.filelist.recursive_include("queries", "*.scm")
         self.filelist.include("src/tree_sitter/*.h")
+        self.filelist.include("extensions/chatl/src/tree_sitter/*.h")
 
 
 setup(
