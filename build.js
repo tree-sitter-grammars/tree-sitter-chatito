@@ -9,3 +9,7 @@ execSync('tree-sitter generate', {stdio: 'inherit'});
 console.log('building chatl...');
 process.chdir(join(__dirname, 'extensions', 'chatl'));
 execSync('tree-sitter generate', {stdio: 'inherit'});
+
+console.log('building chatette...');
+process.chdir(join(__dirname, 'extensions', 'chatette'));
+execSync('tree-sitter generate', {stdio: 'inherit'});

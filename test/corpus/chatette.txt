@@ -1,0 +1,244 @@
+================================================================================
+Chatette: includes and modifiers
+:language(chatette)
+================================================================================
+
+| places.chatette
+%[&travel](train: 5, test: 2)
+  [hello|~[greet$Sam]] @[city#short?place/80%]
+
+--------------------------------------------------------------------------------
+
+(source
+  (import
+    (file))
+  (intent_def
+    (intent)
+    (arguments
+      (argument
+        (string)
+        (number))
+      (argument
+        (string)
+        (number)))
+    (intent_body
+      (choice
+        (word)
+        (alias_ref
+          (alias)
+          (parameter)))
+      (slot_ref
+        (slot)
+        (variation)
+        (random
+          (modifier_name)
+          (number))))))
+
+================================================================================
+Chatette: case, variations and substitution
+:language(chatette)
+================================================================================
+
+~[&hello#formal$who]
+	Hello $who!  // keep the name
+
+%[reply](4)
+	 ~[hello#formal$Lee?!polite/25] %[greet]
+
+--------------------------------------------------------------------------------
+
+(source
+  (alias_def
+    (alias)
+    (variation)
+    (parameter)
+    (alias_body
+      (word)
+      (placeholder)
+      (word)
+      (comment)))
+  (intent_def
+    (intent)
+    (arguments
+      (number))
+    (intent_body
+      (alias_ref
+        (alias)
+        (variation)
+        (parameter)
+        (random
+          (modifier_name)
+          (number)))
+      (intent_ref
+        (intent)))))
+
+================================================================================
+Chatette: slot values and legacy syntax
+:language(chatette)
+================================================================================
+
+; an old template
+@[city#code]
+  NYC = New York
+  ~[code] = /
+  {York/Yorkshire} ; alternatives
+
+--------------------------------------------------------------------------------
+
+(source
+  (comment)
+  (slot_def
+    (slot)
+    (variation)
+    (slot_body
+      (word)
+      (mapping
+        (word)
+        (word))
+      (alias_ref
+        (alias))
+      (mapping
+        (word))
+      (choice
+        (word)
+        (word))
+      (comment))))
+
+================================================================================
+Chatette: nested choices and escaped punctuation
+:language(chatette)
+================================================================================
+
+%[ask]('training': '3')
+   [I [like|love]|we [really?] like] @[food] [\??]
+   \[brackets\] \| \; \= \# \@ \$ \% \~
+
+--------------------------------------------------------------------------------
+
+(source
+  (intent_def
+    (intent)
+    (arguments
+      (argument
+        (string)
+        (string)))
+    (intent_body
+      (choice
+        (word)
+        (choice
+          (word)
+          (word))
+        (word)
+        (choice
+          (word)
+          (random))
+        (word))
+      (slot_ref
+        (slot))
+      (choice
+        (escape)
+        (random))
+      (escape)
+      (word)
+      (escape)
+      (escape)
+      (escape)
+      (escape)
+      (escape)
+      (escape)
+      (escape)
+      (escape)
+      (escape))))
+
+================================================================================
+Chatette: imports, whitespace and comments
+:language(chatette)
+================================================================================
+
+import names.chatette
+|slots/cities.chatette // relative path
+   // indented comment
+~[城市]
+    北京
+
+    Santiago
+
+--------------------------------------------------------------------------------
+
+(source
+  (import
+    (file))
+  (import
+    (file)
+    (comment))
+  (comment)
+  (alias_def
+    (alias)
+    (alias_body
+      (word)
+      (word))))
+
+================================================================================
+Chatette: recover an unfinished choice before the next definition
+:language(chatette)
+================================================================================
+
+%[unfinished]
+  [yes|no
+~[next]
+  hello
+
+--------------------------------------------------------------------------------
+
+(source
+  (intent_def
+    (intent)
+    (intent_body
+      (choice
+        (word)
+        (word)
+        (MISSING "]"))))
+  (alias_def
+    (alias)
+    (alias_body
+      (word))))
+
+================================================================================
+Chatette: literal and modifier punctuation
+:language(chatette)
+================================================================================
+
+| sub folder/more.chatette
+%[status](train: '2', testing: 1)
+  ~[who\?#one$Lee?]? [ok?!short/30%] [\?|yes]// notes
+
+--------------------------------------------------------------------------------
+
+(source
+  (import
+    (file))
+  (intent_def
+    (intent)
+    (arguments
+      (argument
+        (string)
+        (string))
+      (argument
+        (string)
+        (number)))
+    (intent_body
+      (alias_ref
+        (alias)
+        (variation)
+        (parameter)
+        (random))
+      (word)
+      (choice
+        (word)
+        (random
+          (modifier_name)
+          (number)))
+      (choice
+        (escape)
+        (word))
+      (comment))))

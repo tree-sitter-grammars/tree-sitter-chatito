@@ -10,6 +10,7 @@ sources = [
     "bindings/python/tree_sitter_chatito/binding.c",
     "src/parser.c",
     "extensions/chatl/src/parser.c",
+    "extensions/chatette/src/parser.c",
 ]
 
 macros: list[tuple[str, str | None]] = [
@@ -30,6 +31,7 @@ class Build(build):
         if path.isdir("queries"):
             dest = path.join(self.build_lib, "tree_sitter_chatito", "queries")
             self.copy_tree("queries", dest)
+            self.copy_tree("extensions/chatette/queries", path.join(dest, "chatette"))
         super().run()
 
 
@@ -45,8 +47,10 @@ class EggInfo(egg_info):
     def find_sources(self):
         super().find_sources()
         self.filelist.recursive_include("queries", "*.scm")
+        self.filelist.recursive_include("extensions/chatette/queries", "*.scm")
         self.filelist.include("src/tree_sitter/*.h")
         self.filelist.include("extensions/chatl/src/tree_sitter/*.h")
+        self.filelist.include("extensions/chatette/src/tree_sitter/*.h")
 
 
 setup(
@@ -54,7 +58,7 @@ setup(
     package_dir={"": "bindings/python"},
     package_data={
         "tree_sitter_chatito": ["*.pyi", "py.typed"],
-        "tree_sitter_chatito.queries": ["*.scm"],
+        "tree_sitter_chatito.queries": ["*.scm", "chatette/*.scm"],
     },
     ext_package="tree_sitter_chatito",
     ext_modules=[

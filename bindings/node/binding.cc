@@ -4,6 +4,7 @@ typedef struct TSLanguage TSLanguage;
 
 extern "C" TSLanguage *tree_sitter_chatito();
 extern "C" TSLanguage *tree_sitter_chatl();
+extern "C" TSLanguage *tree_sitter_chatette();
 
 // "tree-sitter", "language" hashed with BLAKE2
 const napi_type_tag LANGUAGE_TYPE_TAG = {
@@ -23,8 +24,15 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
     chatl_language.TypeTag(&LANGUAGE_TYPE_TAG);
     chatl["language"] = chatl_language;
 
+    auto chatette = Napi::Object::New(env);
+    chatette["name"] = Napi::String::New(env, "chatette");
+    auto chatette_language = Napi::External<TSLanguage>::New(env, tree_sitter_chatette());
+    chatette_language.TypeTag(&LANGUAGE_TYPE_TAG);
+    chatette["language"] = chatette_language;
+
     exports["chatito"] = chatito;
     exports["chatl"] = chatl;
+    exports["chatette"] = chatette;
     return exports;
 }
 

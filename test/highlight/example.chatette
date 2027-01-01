@@ -1,0 +1,39 @@
+| cities.chatette
+// <- @keyword
+//^^^^^^^^^^^^^^^ @string.special
+
+%[&book](train:3, test:1)
+//^ @punctuation.special
+// ^^^^ @module
+//       ^^^^^ @attribute
+//             ^ @number
+  [hi|~[greeting$Ana]] @[city#short?place/80%] $TRIP // comment
+//^ @punctuation.bracket
+// ^^ @markup
+//   ^ @punctuation.delimiter
+//      ^^^^^^^^ @embedded
+//               ^^^ @variable.parameter
+//                       ^^^^ @type
+//                            ^^^^^ @variable.member
+//                                  ^^^^^ @variable
+//                                       ^ @punctuation.delimiter
+//                                        ^^ @number
+//                                              ^^^^ @variable.parameter
+//                                                      ^^^^^^^ @comment
+  [go?!choice/75%] ~[what\??]?
+//    ^ @punctuation.special
+//     ^^^^^^ @variable
+//                         ^ @punctuation.special
+//                           ^ @markup
+
+@[city#short]
+//^^^^ @type
+//     ^^^^^ @variable.member
+  NYC = New York
+//    ^ @operator
+//      ^^^ @markup
+
+~[greeting$who]
+//         ^^^ @variable.parameter
+  hello $who
+//       ^^^ @variable.parameter
