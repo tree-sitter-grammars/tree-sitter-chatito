@@ -26,4 +26,5 @@ type Language = {
 
 declare const chatito: Language;
 declare const chatl: Language;
-export {chatito, chatl};
+declare const chatette: Language;
+export {chatito, chatl, chatette};

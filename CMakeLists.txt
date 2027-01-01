@@ -63,3 +63,4 @@ add_custom_target(ts-test "${TREE_SITTER_CLI}" test
                   COMMENT "tree-sitter test")
 
 add_subdirectory(extensions/chatl chatl)
+add_subdirectory(extensions/chatette chatette)

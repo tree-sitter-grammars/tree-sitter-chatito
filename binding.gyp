@@ -12,6 +12,7 @@
         "bindings/node/binding.cc",
         "src/parser.c",
         "extensions/chatl/src/parser.c",
+        "extensions/chatette/src/parser.c",
       ],
       "conditions": [
         ["OS!='win'", {

@@ -1,0 +1,19 @@
+%[ask](3)
+//^^^ @definition.intent
+  ~[greet$Lee] @[place#short]
+//  ^^^^^ @reference.alias
+//               ^^^^^ @reference.slot
+  %[reply]
+//  ^^^^^ @reference.intent
+
+~[greet$who]
+//^^^^^ @definition.alias
+  hi $who
+
+@[place#short]
+//^^^^^ @definition.slot
+  NYC = New York
+
+%[reply]
+//^^^^^ @definition.intent
+  sure

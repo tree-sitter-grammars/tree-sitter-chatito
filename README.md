@@ -4,10 +4,16 @@
 [![discord][discord]](https://discord.gg/w7nTvsVJhm)
 [![matrix][matrix]](https://matrix.to/#/#tree-sitter-chat:matrix.org)
 
-A tree-sitter parser for chatito & chatl files.
+A tree-sitter parser for Chatito, Chatl and Chatette files.
+
+Use the `chatette` grammar (scope `source.chatette`) for `.chatette` templates.
+Its queries live in `extensions/chatette/queries/`. The parser highlights unit
+references, choices, variations, arguments, slot mappings and generation
+modifiers. It does not resolve included files or check generation semantics.
 
 ## References
 
+* [Chatette syntax](https://github.com/SimGus/Chatette/wiki/Syntax-specifications)
 * [Chatito Spec](https://github.com/rodrigopivi/Chatito/blob/master/spec.md)
 * [DSL specifications (chatl)](https://github.com/atlassistant/chatl#dsl-specifications)
 

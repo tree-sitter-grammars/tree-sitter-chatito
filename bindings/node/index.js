@@ -7,4 +7,5 @@ module.exports =
 try {
   module.exports.chatito.nodeTypeInfo = require("../../src/node-types.json");
   module.exports.chatl.nodeTypeInfo = require("../../extensions/chatl/src/node-types.json");
+  module.exports.chatette.nodeTypeInfo = require("../../extensions/chatette/src/node-types.json");
 } catch (_) { }

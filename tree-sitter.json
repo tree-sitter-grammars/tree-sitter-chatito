@@ -22,6 +22,17 @@
       "injection-regex": "^chatl$",
       "highlights": "queries/highlights.scm",
       "tags": "queries/tags.scm"
+    },
+    {
+      "name": "chatette",
+      "path": "extensions/chatette",
+      "scope": "source.chatette",
+      "file-types": [
+        "chatette"
+      ],
+      "injection-regex": "^chatette$",
+      "highlights": "extensions/chatette/queries/highlights.scm",
+      "tags": "extensions/chatette/queries/tags.scm"
     }
   ],
   "metadata": {

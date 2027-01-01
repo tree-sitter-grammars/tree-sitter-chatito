@@ -16,13 +16,20 @@
     "parsing",
     "tree-sitter",
     "chatito",
-    "chatl"
+    "chatl",
+    "chatette"
   ],
   "files": [
     "grammar.js",
     "tree-sitter.json",
     "extensions/chatl/grammar.js",
     "extensions/chatl/src/**",
+    "extensions/chatette/grammar.js",
+    "extensions/chatette/package.json",
+    "extensions/chatette/src/parser.c",
+    "extensions/chatette/src/*.json",
+    "extensions/chatette/src/tree_sitter/*.h",
+    "extensions/chatette/queries/*",
     "binding.gyp",
     "prebuilds/**",
     "bindings/node/*",
